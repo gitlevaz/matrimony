@@ -84,7 +84,7 @@
                 </div>
             </div>
         </div>
-
+{{-- comented --}}
         <div class="col-md-12">
             <div class="card custom--card package--card">
                 <h5 class="card-header mt-0">@lang('Current Package')</h5>

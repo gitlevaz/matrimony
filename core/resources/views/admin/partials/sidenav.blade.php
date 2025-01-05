@@ -330,7 +330,7 @@
                                     <span class="menu-title">@lang('Notification History')</span>
                                 </a>
                             </li>
-
+{{-- comented --}}
                             <li class="sidebar-menu-item {{ menuActive('admin.report.purchase.history') }}">
                                 <a class="nav-link" href="{{ route('admin.report.purchase.history') }}">
                                     <i class="menu-icon las la-dot-circle"></i>

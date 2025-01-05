@@ -17,15 +17,16 @@
                     <li class="nav-item">
                         <a class="nav-link {{ menuActive('home') }}" href="{{ route('home') }}">@lang('Home')</a>
                     </li>
+                   {{-- comented --}}
                     <li class="nav-item">
                         <a class="nav-link {{ menuActive('packages') }}" href="{{ route('packages') }}">@lang('Packages')</a>
                     </li>
                     <li class="nav-item">
                         <a class="nav-link {{ menuActive('member.list') }}" href="{{ route('member.list') }}">@lang('Members')</a>
                     </li>
-                    <li class="nav-item">
+                    {{-- <li class="nav-item">
                         <a class="nav-link {{ menuActive('stories') }}" href="{{ route('stories') }}">@lang('Stories')</a>
-                    </li>
+                    </li> --}}
 
                     @foreach ($pages as $page)
                         <li class="nav-item">

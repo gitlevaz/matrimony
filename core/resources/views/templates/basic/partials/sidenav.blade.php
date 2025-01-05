@@ -39,6 +39,7 @@
                         <span class="dashboard-menu__text"> @lang('Dashboard') </span>
                     </a>
                 </li>
+                {{-- comented --}}
                 <li>
                     <a class="t-link dashboard-menu__link {{ menuActive('user.purchase.history') }}" href="{{ route('user.purchase.history') }}">
                         <span class="dashboard-menu__icon">
@@ -177,9 +178,9 @@
         </div>
     </div>
 </div>
-
+{{-- coment --}}
 @push('script')
-    {{-- <script>
+    <script>
         (function($) {
             "use strict";
 
@@ -195,7 +196,7 @@
                 modal.modal('show');
             });
         })(jQuery);
-    </script> --}}
+    </script>
 @endpush
 
 @push('style')

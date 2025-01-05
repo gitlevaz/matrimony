@@ -37,8 +37,8 @@
                                     <div class="input--group">
                                         <select class="form-control form--control" name="looking_for">
                                             <option value="">@lang('All')</option>
-                                            <option value="1" @selected(request()->looking_for == 1)>@lang('Bridgroom')</option>
-                                            <option value="2" @selected(request()->looking_for == 2)>@lang('Bride')</option>
+                                            <option value="1" @selected(request()->looking_for == 1)>@lang('Girl')</option>
+                                            <option value="2" @selected(request()->looking_for == 2)>@lang('Boy')</option>
                                         </select>
                                         <label class="form--label">@lang('Looking For')</label>
                                     </div>

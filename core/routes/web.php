@@ -33,9 +33,12 @@ Route::controller('SiteController')->group(function () {
 
     Route::get('/cookie/accept', 'cookieAccept')->name('cookie.accept');
 
+    // Route::get('packages', 'index')->name('packages');
     Route::get('packages', 'packages')->name('packages');
 
-    Route::get('stories', 'stories')->name('stories');
+    Route::get('stories', 'index')->name('stories');
+    // Route::get('stories', 'stories')->name('stories');
+
     Route::get('story/{slug}/{id}', 'storyDetails')->name('story.details');
 
     Route::get('policy/{slug}/{id}', 'policyPages')->name('policy.pages');

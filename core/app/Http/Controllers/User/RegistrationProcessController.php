@@ -122,7 +122,7 @@ class RegistrationProcessController extends Controller
     protected function basicInfo($request, $user)
     {
         if (!$request->has('button_value')) {
-            $this->updateRegistrationStep($user, 1, 'skipped_step');
+            $this->updateRegistrationStep($user, 6, 'completed_step');
         } else {
             $rules = [
                 'birth_date'          => 'required|date_format:Y-m-d|before:today',
@@ -180,6 +180,7 @@ class RegistrationProcessController extends Controller
             $basicInfo->birth_date          = $request->birth_date;
             $basicInfo->language            = $request->languages;
             $basicInfo->marital_status      = $request->marital_status;
+            $basicInfo->ref_number      = $request->ref_number;
             $basicInfo->present_address = [
                 'country'  => @$user->address->country,
                 'state'    => $request->pre_state,
@@ -194,7 +195,7 @@ class RegistrationProcessController extends Controller
             ];
             $basicInfo->save();
 
-            $this->updateRegistrationStep($user, 1, 'completed_step');
+            $this->updateRegistrationStep($user, 6, 'completed_step');
         }
     }
 

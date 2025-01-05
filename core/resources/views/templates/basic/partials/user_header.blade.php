@@ -24,9 +24,9 @@
                     <li class="nav-item">
                         <a class="nav-link {{ menuActive('member.list') }}" href="{{ route('member.list') }}">@lang('Members')</a>
                     </li>
-                    <li class="nav-item">
+                    {{-- <li class="nav-item">
                         <a class="nav-link {{ menuActive('stories') }}" href="{{ route('stories') }}">@lang('Stories')</a>
-                    </li>
+                    </li> --}}
 
                     @foreach ($pages as $page)
                         <li class="nav-item">

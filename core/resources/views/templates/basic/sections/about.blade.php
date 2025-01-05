@@ -9,9 +9,9 @@
             <div class="col-lg-6">
                 <div class="about-img">
                     <img class="about-img__is" src="{{ getImage('assets/images/frontend/about/' . @$content->data_values->image, '635x635') }}" alt="@lang('About Us')" />
-                    <a class="t-link btn about-img__btn" href="{{ @$content->data_values->video_url }}">
+                    {{-- <a class="t-link btn about-img__btn" href="{{ @$content->data_values->video_url }}">
                         <i class="fas fa-play"></i>
-                    </a>
+                    </a> --}}
                 </div>
             </div>
             <div class="col-lg-6">

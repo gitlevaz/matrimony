@@ -85,6 +85,12 @@
                                 </div>
                                 <div class="col-sm-6">
                                     <div class="input--group">
+                                        <input class="form-control form--control" name="ref_number" type="text"  >
+                                        <label class="form--label">Referance Number</label>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="input--group">
                                         <select class="form-select form-control form--control" name="smoking_status" required>
                                             <option value="">@lang('Select One')</option>
                                             <option value="1" @selected(old('smoking_status') == 1)>@lang('Smoker')</option>

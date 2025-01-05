@@ -27,11 +27,11 @@
                     <h1 class="hero__content-title text-capitalize">
                         {{ __(@$bannerContent->data_values->subheading) }}
                     </h1>
-                    <div class="mx-auto">
+                    {{-- <div class="mx-auto">
                         <a class="btn btn--base mt-3" href="{{ url(@$bannerContent->data_values->button_url) }}">
                             {{ __(@$bannerContent->data_values->button_text) }}
                         </a>
-                    </div>
+                    </div> --}}
                 </div>
                 <div class="col-xl-5 col-lg-6">
                     <div class="banner-account">
@@ -83,8 +83,8 @@
                                     <div class="input--group">
                                         <select class="form-control form--control" name="looking_for">
                                             <option value="">@lang('Select One')</option>
-                                            <option value="1">@lang('Bridgroom')</option>
-                                            <option value="2">@lang('Bride')</option>
+                                            <option value="1">@lang('Girl')</option>
+                                            <option value="2">@lang('Boy')</option>
                                         </select>
                                         <label class="form--label">@lang('Looking For')</label>
                                     </div>

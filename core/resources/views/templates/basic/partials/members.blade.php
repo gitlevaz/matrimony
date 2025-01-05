@@ -39,12 +39,15 @@
                                             @endif
                                         </span>
                                     </div>
+                                    {{-- bday --}}{{-- comented --}}
                                     <div class="row member-details">
                                         <label class="col-5"><span>@lang('Age')</span></label>
                                         <span class="col-7">
                                             @php
                                                 if (@$member->basicInfo->birth_date) {
-                                                    $age = now()->diffInYears($member->birth_date) . ' Years';
+                                                $dob = @$member->basicInfo->birth_date;
+                                           
+                                                    $age = now()->diffInYears($dob) . ' Years';
                                                 } else {
                                                     $age = __('N/A');
                                                 }
