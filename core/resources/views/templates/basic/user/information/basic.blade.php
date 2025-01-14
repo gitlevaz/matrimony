@@ -8,7 +8,7 @@
             <div class="row justify-content-center">
                 <div class="col-lg-8">
                     <div class="login__wrapper basic-information">
-                        <form class="info-form" action="{{ route('user.data.submit', 'basicInfo') }}" autocomplete="off" method="POST">
+                        <form class="info-form" action="{{ route('user.data.submit', 'basicInfo') }}" autocomplete="off" method="POST" enctype="multipart/form-data">
                             @csrf
                             <div class="section__head text-center">
                                 <h2 class="login-title mt-0">@lang('Basic Information')</h2>
@@ -62,7 +62,7 @@
 
                                 <div class="col-sm-6">
                                     <div class="input--group">
-                                        <select class="form-control form--control select2-auto-tokenize" name="languages[]" multiple="multiple" placeholder="none" required>
+                                        <select class="form-control form--control select2-auto-tokenize" name="languages[]" multiple="multiple" placeholder="none" >
                                             @foreach (old('languages', []) as $oldLanguage)
                                                 <option value="{{ $oldLanguage }}" selected>{{ $oldLanguage }}</option>
                                             @endforeach
@@ -79,7 +79,7 @@
                                 </div>
                                 <div class="col-sm-6">
                                     <div class="input--group">
-                                        <input class="form-control form--control" name="financial_condition" type="text" value="{{ old('financial_condition') }}" required>
+                                        <input class="form-control form--control" name="financial_condition" type="text" value="{{ old('financial_condition') }}" >
                                         <label class="form--label">@lang('Financial Condition')</label>
                                     </div>
                                 </div>
@@ -128,7 +128,8 @@
                                 <div class="col-sm-6">
                                     <div class="input--group">
                                         <input class="form-control form--control" name="pre_state" type="text" value="{{ old('pre_state', @$user->address->state) }}">
-                                        <label class="form--label">@lang('State')</label>
+                                        {{-- <label class="form--label">@lang('State')</label> --}}
+                                        <label class="form--label">Province</label>
                                     </div>
                                 </div>
                                 <div class="col-sm-6">
@@ -170,7 +171,8 @@
                                 <div class="col-sm-6">
                                     <div class="input--group">
                                         <input class="form-control form--control permanent" name="per_state" type="text" value="{{ old('per_state') }}" required>
-                                        <label class="form--label">@lang('State')</label>
+                                        {{-- <label class="form--label">@lang('State')</label> --}}
+                                        <label class="form--label">Province</label>
                                     </div>
                                 </div>
                                 <div class="col-sm-6">
@@ -185,10 +187,45 @@
                                         <label class="form--label">@lang('City')</label>
                                     </div>
                                 </div>
+
+                                
+
+                            {{-- //profile --}}
+                            {{-- <form action="{{ route('user.profile.picture.update') }}" enctype="multipart/form-data" method="post"> --}}
+                                @csrf
+                                <div class="col-lg-4">
+                                    <div class="form-group">
+                                        <label class="mb-2">@lang('Profile Picture')</label>
+                                        <div class="image-upload">
+                                            <div class="image-upload">
+                                                <div class="thumb">
+                                                    <div class="avatar-preview">
+                                                        <div class="profilePicPreview" style="background-image: url({{ getImage(getFilePath('userProfile') . '/' . $user->image, getFileSize('userProfile')) }})">
+                                                            <button class="remove-image" type="button"><i class="fa fa-times"></i></button>
+                                                        </div>
+                                                    </div>
+                                                    <div class="avatar-edit">
+                                                       
+                                                        <label class="bg--dark text-white" for="profilePicUpload1">@lang('Upload Image')</label>
+                                                        <input class="profilePicUpload" id="profilePicUpload1" name="image" type="file" accept=".png, .jpg, .jpeg">
+                                                        {{-- <small class="mt-2">@lang('Supported files'): <b>@lang('jpeg'), @lang('jpg'),, @lang('png').</b> @lang('Image will be resized into '){{ getFileSize('userProfile') }}@lang('px') </small> --}}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    {{-- <div class="col-lg-8">
+                                        <button class="btn btn--base w-100" type="submit">@lang('Submit')</button>
+                                    </div> --}}
+                                </div>
+                
+                            {{-- </form> --}}
+                    {{--  end profile --}}
+
                                 <div class="append-form d-none"></div>
                                 <div class="d-flex justify-content-end flex-wrap gap-2">
-                                    <button class="btn btn-sm btn--dark skip-all" type="button"><i class="las la-hand-point-right"></i> @lang('Skip All')</button>
-                                    <button class="btn btn-sm btn--warning skip-btn" type="button"><i class="las la-forward"></i> @lang('Skip')</button>
+                                    {{-- <button class="btn btn-sm btn--dark skip-all" type="button"><i class="las la-hand-point-right"></i> @lang('Skip All')</button>
+                                    <button class="btn btn-sm btn--warning skip-btn" type="button"><i class="las la-forward"></i> @lang('Skip')</button> --}}
                                     <button class="btn btn-sm btn-success" name="button_value" type="submit" value="submit">@lang('Next') <i class="las la-arrow-right"></i></button>
                                 </div>
                             </div>
@@ -245,5 +282,35 @@
             $('.append-form').append(`<input type="hidden" name="skip_all" value="1" >`);
             $('.info-form').submit();
         })
+
+
     </script>
+<style>
+    .image-upload .thumb .profilePicPreview {
+    width: 60%!important;
+    height: 150px !important;
+    display: block;
+    border: 3px solid #f1f1f1;
+    box-shadow: 0 0 5px 0 rgb(0 0 0 / 25%);
+    border-radius: 10px;
+    background-size: cover !important;
+    background-position: top;
+    background-repeat: no-repeat;
+    position: relative;
+    overflow: hidden;
+}
+
+.image-upload .thumb .avatar-edit label {
+    text-align: center;
+    line-height: 30px;
+    font-size: 12px;
+    cursor: pointer;
+    /* padding: 2px 25px; */
+    width: 60%;
+    border-radius: 5px;
+    /* box-shadow: 0 5px 10px 0 rgb(0 0 0 / 16%); */
+    /* transition: all 0.3s; */
+}
+</style>
+    
 @endpush

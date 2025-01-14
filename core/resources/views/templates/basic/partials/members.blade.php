@@ -4,7 +4,9 @@
             <div class="row">
                 <div class="col-md-4">
                     <div class="search__right-thumb">
-                        <a href="{{ route('user.member.profile.public', $member->id) }}"><img src="{{ getImage(getFilePath('userProfile') . '/' . $member->image, null, 'user') }}" alt="@lang('Member')"></a>
+                        <a href="{{ route('user.member.profile.public', $member->id) }}">
+                            <img src="{{ getImage(getFilePath('userProfile') . '/' . $member->image, null, 'user') }}" alt="@lang('Member')" style="width: 40% !important; height: auto !important; border-radius: 12px;">
+                        </a>
                     </div>
                 </div>
                 <div class="col-md-8">

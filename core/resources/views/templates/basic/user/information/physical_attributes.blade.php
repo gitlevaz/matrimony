@@ -14,7 +14,7 @@
                                 <div class="col-sm-12">
                                     <div class="input--group">
                                         <input class="form-control form--control" name="complexion" required type="text" value="{{ old('complexion') }}">
-                                        <label class="form--label">@lang('Complexion')</label>
+                                        <label class="form--label">@lang('Complexion') (Skin Colour)</label>
                                     </div>
                                 </div>
                                 <div class="col-sm-12">
@@ -40,22 +40,22 @@
                                         <label class="form--label">@lang('Blood Group')</label>
                                     </div>
                                 </div>
-                                <div class="col-sm-12">
+                                <div hidden class="col-sm-12">
                                     <div class="input--group">
-                                        <input class="form-control form--control" name="eye_color" required type="text" value="{{ old('eye_color') }}">
+                                        <input class="form-control form--control" name="eye_color"  type="text" value="{{ old('eye_color') }}">
                                         <label class="form--label">@lang('Eye Color')</label>
                                     </div>
                                 </div>
-                                <div class="col-sm-12">
+                                <div hidden  class="col-sm-12">
                                     <div class="input--group">
-                                        <input class="form-control form--control" name="hair_color" required type="text" value="{{ old('hair_color') }}">
+                                        <input class="form-control form--control" name="hair_color"  type="text" value="{{ old('hair_color') }}">
                                         <label class="form--label">@lang('Hair Color')</label>
                                     </div>
                                 </div>
                                 <div class="col-sm-12">
                                     <div class="input--group">
                                         <input class="form-control form--control" name="disability" type="text" value="{{ old('disability') }}">
-                                        <label class="form--label">@lang('Disability')</label>
+                                        <label class="form--label">@lang('Disability') (Yes or No)</label>
                                     </div>
                                 </div>
                                 <div class="append-form d-none"></div>

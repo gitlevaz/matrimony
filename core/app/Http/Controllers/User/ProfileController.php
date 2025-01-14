@@ -51,7 +51,7 @@ class ProfileController extends Controller
     }
 
     private function basicInfo($request, $user)
-    {
+    { 
         $rules = [
             'firstname'           => 'required',
             'lastname'            => 'required',
@@ -59,13 +59,13 @@ class ProfileController extends Controller
             'religion'            => 'required|exists:religion_infos,name',
             'gender'              => 'required|in:m,f',
             'profession'          => 'required|string',
-            'financial_condition' => 'required|string',
+            // 'financial_condition' => 'required|string',
             'smoking_status'      => 'required|in:0,1',
             'drinking_status'     => 'required|in:0,1',
             'marital_status'      => 'required|exists:marital_statuses,title',
             'profession'          => 'required|string',
-            'language'            => 'required|array',
-            'language.*'          => 'string',
+            // 'language'            => 'required|array',
+            // 'language.*'          => 'string',
             'pre_state'           => 'nullable',
             'pre_zip'             => 'nullable',
             'pre_city'            => 'required',
@@ -84,16 +84,16 @@ class ProfileController extends Controller
             'gender.in:m,f'                => 'Gender should be male or female only',
             'profession.required'          => 'Profession field is required',
             'profession.string'            => 'Profession should be string',
-            'financial_condition.required' => 'Financial condition field is required',
-            'financial_condition.string'   => 'Financial condition should be string',
+            // 'financial_condition.required' => 'Financial condition field is required',
+            // 'financial_condition.string'   => 'Financial condition should be string',
             'smoking_status.required'      => 'Smoking Habits field is required',
             'smoking_status.in'            => 'Smoking Habits should be in 0 or 1',
             'drinking_status.required'     => 'Drinking status field is required',
             'drinking_status.in'           => 'Drinking status should be in 0 or 1',
             'profession.required'          => 'Profession field is required',
             'profession.*.string'          => 'Profession should be string',
-            'language.required'            => 'Language field is required',
-            'language.*.string'            => 'Language should be string',
+            // 'language.required'            => 'Language field is required',
+            // 'language.*.string'            => 'Language should be string',
             'pre_city.required'            => 'Present city field is required',
             'per_country.required'         => 'Permanent country field is required',
             'per_city.required'            => 'Permanent city field is required'
@@ -122,7 +122,7 @@ class ProfileController extends Controller
         $basicInfo->smoking_status      = $request->smoking_status;
         $basicInfo->drinking_status     = $request->drinking_status;
         $basicInfo->birth_date          = $request->birth_date;
-        $basicInfo->language            = $request->language;
+        $basicInfo->language            = $request->language?? [];
         $basicInfo->marital_status      = $request->marital_status;
         $basicInfo->present_address = [
             'country'  => @$user->address->country ?? $request->per_country,
@@ -136,6 +136,7 @@ class ProfileController extends Controller
             'zip'      => $request->per_zip,
             'city'     => $request->per_city,
         ];
+      
         $basicInfo->save();
         $notify[] = ['success', $notification];
         return $notify;

@@ -13,6 +13,7 @@ use App\Models\FamilyInfo;
 use App\Models\EducationInfo;
 use App\Models\PartnerExpectation;
 use App\Models\PhysicalAttribute;
+use App\Rules\FileTypeValidate;
 
 class RegistrationProcessController extends Controller
 {
@@ -38,20 +39,26 @@ class RegistrationProcessController extends Controller
             $data['user']            = $user;
 
             $view = 'user.information.basic';
-        } elseif ($totalStep == 1) {
-            $pageTitle = 'Family Information';
-            $view = 'user.information.family';
-        } elseif ($totalStep == 2) {
-            $pageTitle = 'Education Information';
-            $view = 'user.information.education';
-        } elseif ($totalStep == 3) {
+        } 
+        // elseif ($totalStep == 1) {
+        //     $pageTitle = 'Family Information';
+        //     $view = 'user.information.family';
+        //     $pageTitle = 'Career Information';
+        //     $view = 'user.information.career';
+        // } elseif ($totalStep == 2) {
+        //     $pageTitle = 'Education Information';
+        //     $view = 'user.information.education';
+        // }
+        
+        elseif ($totalStep == 1) {
             $pageTitle = 'Career Information';
             $view = 'user.information.career';
-        } elseif ($totalStep == 4) {
+        } elseif ($totalStep == 2 ) {
             $pageTitle = 'Physical Attributes';
             $data['bloodGroups'] = BloodGroup::get();
             $view = 'user.information.physical_attributes';
-        } elseif ($totalStep == 5) {
+        } 
+        elseif ($totalStep == 3) {
             $pageTitle = 'Partner Expectation';
             $data['countries'] = json_decode(file_get_contents(resource_path('views/partials/country.json')));
             $data['maritalStatuses'] = MaritalStatus::get();
@@ -120,7 +127,8 @@ class RegistrationProcessController extends Controller
     }
 
     protected function basicInfo($request, $user)
-    {
+    { 
+        
         if (!$request->has('button_value')) {
             $this->updateRegistrationStep($user, 6, 'completed_step');
         } else {
@@ -129,13 +137,13 @@ class RegistrationProcessController extends Controller
                 'religion'            => 'required|exists:religion_infos,name',
                 'gender'              => 'required|in:m,f',
                 'profession'          => 'required|string',
-                'financial_condition' => 'required|string',
+                // 'financial_condition' => 'required|string',
                 'smoking_status'      => 'required|in:0,1',
                 'drinking_status'     => 'required|in:0,1',
                 'marital_status'      => 'required|exists:marital_statuses,title',
                 'profession'          => 'required|string',
-                'languages'            => 'required|array',
-                'languages.*'          => 'string',
+                // 'languages'            => 'required|array',
+                // 'languages.*'          => 'string',
                 'pre_state'           => 'nullable',
                 'pre_zip'             => 'nullable',
                 'pre_city'            => 'required',
@@ -152,16 +160,16 @@ class RegistrationProcessController extends Controller
                 'gender.in:m,f'                => 'Gender should be male or female only',
                 'profession.required'          => 'Profession field is required',
                 'profession.string'            => 'Profession should be string',
-                'financial_condition.required' => 'Financial condition field is required',
-                'financial_condition.string'   => 'Financial condition should be string',
+                // 'financial_condition.required' => 'Financial condition field is required',
+                // 'financial_condition.string'   => 'Financial condition should be string',
                 'smoking_status.required'      => 'Smoking Habits field is required',
                 'smoking_status.in'            => 'Select a valid smoking habits',
                 'drinking_status.required'     => 'Drinking status field is required',
                 'drinking_status.in'           => 'Drinking status should be in 0 or 1',
                 'profession.required'          => 'Profession field is required',
                 'profession.*.string'          => 'Profession should be string',
-                'languages.required'           => 'Language field is required',
-                'languages.*.string'           => 'Language should be string',
+                // 'languages.required'           => 'Language field is required',
+                // 'languages.*.string'           => 'Language should be string',
                 'pre_city.required'            => 'Present city field is required',
                 'per_country.required'         => 'Permanent country field is required',
                 'per_city.required'            => 'Permanent city field is required'
@@ -178,7 +186,7 @@ class RegistrationProcessController extends Controller
             $basicInfo->smoking_status      = $request->smoking_status;
             $basicInfo->drinking_status     = $request->drinking_status;
             $basicInfo->birth_date          = $request->birth_date;
-            $basicInfo->language            = $request->languages;
+            $basicInfo->language            = $request->languages ?? [];
             $basicInfo->marital_status      = $request->marital_status;
             $basicInfo->ref_number      = $request->ref_number;
             $basicInfo->present_address = [
@@ -194,8 +202,21 @@ class RegistrationProcessController extends Controller
                 'city'     => $request->per_city,
             ];
             $basicInfo->save();
+          
+            $user = auth()->user();
+            if ($request->image) {
+                try {
+                    $fileName = fileUploader($request->image, getFilePath('userProfile'), getFileSize('userProfile'), $user->image);
+                    $user->image = $fileName;
+                    $user->save();
+                } catch (\Exception $exp) {
+                    // $notify[] = ['error', 'Couldn\'t upload the image'];
+                    // return back()->withNotify($notify);
+                }
+            }
 
-            $this->updateRegistrationStep($user, 6, 'completed_step');
+            // $this->updateRegistrationStep($user, 6, 'completed_step');
+            $this->updateRegistrationStep($user, 1, 'completed_step');
         }
     }
 
@@ -206,21 +227,21 @@ class RegistrationProcessController extends Controller
         } else {
             $rules = [
                 'father_name' => 'required',
-                'father_contact' => 'required|numeric|gt:0',
+                // 'father_contact' => 'required|numeric|gt:0',
                 'mother_name' => 'required',
-                'mother_contact' => 'required|numeric|gt:0',
+                // 'mother_contact' => 'required|numeric|gt:0',
                 'total_brother' => 'nullable|min:0',
                 'total_sister' => 'nullable|min:0',
             ];
             $messages = [
                 'father_name.required' => 'Father name is required',
-                'father_contact.required' => 'Father\'s contact number is required',
+                // 'father_contact.required' => 'Father\'s contact number is required',
                 'father_contact.numeric' => 'Father\'s contact number should be a number',
-                'father_contact.gt' => 'Father\'s contact number should be a positive number',
+                // 'father_contact.gt' => 'Father\'s contact number should be a positive number',
                 'mother_name.required' => 'Mother name is required',
-                'mother_contact.required' => 'Mother contact is required',
+                // 'mother_contact.required' => 'Mother contact is required',
                 'mother_contact.numeric' => 'Mothers\'s contact number should be a number',
-                'mother_contact.gt' => 'Mothers\'s contact number should be a positive number',
+                // 'mother_contact.gt' => 'Mothers\'s contact number should be a positive number',
                 'total_brother.min' => 'Total brother can\'t be a negative number',
                 'total_sister.min' => 'Total sister can\'t be a negative number'
             ];
@@ -386,8 +407,8 @@ class RegistrationProcessController extends Controller
                 'height'      => 'required|numeric|gt:0',
                 'weight'      => 'required|numeric|gt:0',
                 'blood_group' => 'required|exists:blood_groups,name',
-                'eye_color'   => 'required|string|max:40',
-                'hair_color'  => 'required|string|max:40',
+                // 'eye_color'   => 'required|string|max:40',
+                // 'hair_color'  => 'required|string|max:40',
                 'complexion'  => 'required|string|max:255',
                 'disability'  => 'nullable|string|max:40'
             ];
@@ -400,12 +421,12 @@ class RegistrationProcessController extends Controller
                 'weight.numeric'       => 'Weight should be a number',
                 'weight.gt'            => 'Weight can\'t be a negative number',
                 'blood_group.required' => 'Blood group field is required',
-                'eye_color.required'   => 'Eye color field is required',
-                'eye_color.string'     => 'Eye color field should be string',
-                'eye_color.max'        => 'Eye color must not be greater than 40 characters',
-                'hair_color.required'  => 'Hair color field is required',
-                'hair_color.string'    => 'Hair color field should be string',
-                'hair_color.max'       => 'Hair color must not be greater than 40 characters',
+                // 'eye_color.required'   => 'Eye color field is required',
+                // 'eye_color.string'     => 'Eye color field should be string',
+                // 'eye_color.max'        => 'Eye color must not be greater than 40 characters',
+                // 'hair_color.required'  => 'Hair color field is required',
+                // 'hair_color.string'    => 'Hair color field should be string',
+                // 'hair_color.max'       => 'Hair color must not be greater than 40 characters',
                 'complexion.required'  => 'Complexion field is required',
                 'complexion.string'    => 'Complexion field should be string',
                 'complexion.max'       => 'Complexion must not be greater than 255 characters',
@@ -425,8 +446,8 @@ class RegistrationProcessController extends Controller
             $physicalAttribute->complexion  = $request->complexion;
             $physicalAttribute->disability  = $request->disability;
             $physicalAttribute->save();
-
-            $this->updateRegistrationStep($user, 5, 'completed_step');
+            // $this->updateRegistrationStep($user, 5, 'completed_step');
+            $this->updateRegistrationStep($user, 6, 'completed_step');
         }
     }
 

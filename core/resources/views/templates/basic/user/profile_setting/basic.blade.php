@@ -11,6 +11,7 @@
                  <form class="basic-info" action="" autocomplete="off" method="POST">
                      @csrf
                      <input name="method" type="hidden" value="basicInfo">
+                
                      <div class="row">
                          <div class="col-sm-6">
                              <div class="input--group">
@@ -68,7 +69,7 @@
                          </div>
                          <div class="col-sm-6 mt-4">
                              <div class="input--group">
-                                 <select class="form-control form--control select2-auto-tokenize" name="language[]" multiple="multiple" required placeholder="none">
+                                 <select class="form-control form--control select2-auto-tokenize" name="language[]" multiple="multiple"  placeholder="none">
                                      @if (@$user->basicInfo)
                                          @foreach (@$user->basicInfo->language as $language)
                                              <option value="{{ $language }}" selected>{{ $language }}</option>
@@ -86,7 +87,7 @@
                          </div>
                          <div class="col-sm-6 mt-4">
                              <div class="input--group">
-                                 <input class="form-control form--control" name="financial_condition" type="text" value="{{ old('financial_condition', @$user->basicInfo->financial_condition) }}" required>
+                                 <input class="form-control form--control" name="financial_condition" type="text" value="{{ old('financial_condition', @$user->basicInfo->financial_condition) }}" >
                                  <label class="form--label">@lang('Financial Condition')</label>
                              </div>
                          </div>
@@ -129,7 +130,8 @@
                          <div class="col-sm-6">
                              <div class="input--group">
                                  <input class="form-control form--control" name="pre_state" type="text" value="{{ old('pre_state', @$user->basicInfo->present_address->state) }}">
-                                 <label class="form--label">@lang('State')</label>
+                                 {{-- <label class="form--label">@lang('State')</label> --}}
+                                 <label class="form--label">Province</label>
                              </div>
                          </div>
                          <div class="col-sm-6 mt-4">
@@ -171,7 +173,8 @@
                          <div class="col-sm-6">
                              <div class="input--group">
                                  <input class="form-control form--control permanent" name="per_state" type="text" value="{{ old('per_state', @$user->basicInfo->permanent_address->state) }}">
-                                 <label class="form--label">@lang('State')</label>
+                                 {{-- <label class="form--label">@lang('State')</label> --}}
+                                 <label class="form--label">Province</label>
                              </div>
                          </div>
                          <div class="col-sm-6 mt-4">

@@ -21,7 +21,7 @@
                                 </p>
                             </div>
                             <div class="row g-3">
-                                <div class="col-sm-12">
+                                {{-- <div class="col-sm-12">
                                     <div class="input--group">
                                         <select class="form-select form--control form-control" id="looking_for" name="looking_for" required>
                                             <option value="">@lang('Select One')</option>
@@ -30,14 +30,18 @@
                                         </select>
                                         <label class="form--label" for="looking_for">@lang('Looking For')</label>
                                     </div>
-                                </div>
-                                <div class="col-sm-6">
+                                </div> --}}
+                                <div class="col-sm-12">
                                     <div class="input--group">
-                                        <input class="form-control form--control checkUser" id="username" name="username" type="text" value="{{ old('username') }}" autocomplete="off" placeholder="none" required>
-                                        <label class="form--label" for="username">@lang('Username')</label>
-                                        <small class="text-danger usernameExist"></small>
+                                        <select class="form-select form--control form-control" id="looking_for" name="looking_for" required>
+                                            <option value="">@lang('Select One')</option>
+                                            <option value="1" @selected(old('looking_for') == 1)>@lang('Female')</option>
+                                            <option value="2" @selected(old('looking_for') == 2)>@lang('Male')</option>
+                                        </select>
+                                        <label class="form--label">@lang('Gender')</label>
                                     </div>
                                 </div>
+
                                 <div class="col-sm-6">
                                     <div class="input--group">
                                         <input class="form-control form--control" id="firstname" name="firstname" type="text" value="{{ old('firstname') }}" autocomplete="off" placeholder="none" required>
@@ -52,6 +56,13 @@
                                 </div>
                                 <div class="col-sm-6">
                                     <div class="input--group">
+                                        <input class="form-control form--control checkUser" id="username" name="username" type="text" value="{{ old('username') }}" autocomplete="off" placeholder="none" required>
+                                        <label class="form--label" for="username">@lang('Username')</label>
+                                        <small class="text-danger usernameExist"></small>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="input--group">
                                         <input class="form-control form--control checkUser" id="email" name="email" type="email" value="{{ old('email') }}" placeholder="none" required>
                                         <label class="form--label" for="email">@lang('E-Mail Address')</label>
                                     </div>
@@ -60,7 +71,7 @@
                                     <div class="input--group">
                                         <select class="form-select form-control form--control" id="country" name="country">
                                             @foreach ($countries as $key => $country)
-                                                <option data-code="{{ $key }}" data-mobile_code="{{ $country->dial_code }}" value="{{ $country->country }}" @selected(old('country') == $key)>
+                                                <option data-code="{{ $key }}" data-mobile_code="{{ $country->dial_code }}" value="{{ $country->country }}"  @selected(old('country', 'LK') == $key)>
                                                     {{ __($country->country) }}</option>
                                             @endforeach
                                         </select>
@@ -218,6 +229,10 @@
                 });
             });
         })(jQuery);
+        $(document).ready(function() {
+        // Assuming 'LK' is the country code for Sri Lanka
+            $('#country').val('Sri Lanka').change();  // Set Sri Lanka as the selected option
+        });
     </script>
 @endpush
 
