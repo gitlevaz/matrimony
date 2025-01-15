@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Constants\Status;
 use App\Models\AdminNotification;
+use App\Models\BasicInfo;
 use App\Models\Frontend;
 use App\Models\Language;
 use App\Models\Package;
@@ -313,5 +314,31 @@ class SiteController extends Controller
         }
         $maintenance = Frontend::where('data_keys', 'maintenance.data')->first();
         return view($this->activeTemplate . 'maintenance', compact('pageTitle', 'maintenance'));
+    }
+
+    public function getRefCount(Request $request)
+    {
+        $ref_number = $request->input('ref_number');
+        $count = BasicInfo::where('ref_number', $ref_number)->count();
+
+        $ref_members = [
+            321 => "udara",
+            323 => "dasun"
+        ];
+
+            // Check if the ref_number exists in the array
+    $ref_member = isset($ref_members[$ref_number]) ? $ref_members[$ref_number] : null;
+
+    // You can also return the name as part of the response if needed
+    return response()->json([
+        'unique_count' => $count,
+        'ref_member' => $ref_member // Optionally return the member's name
+    ]);
+
+
+        return response()->json([
+            'unique_count' => $count,
+        ]);
+
     }
 }

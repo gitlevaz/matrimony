@@ -1,10 +1,14 @@
 <?php
 
+use App\Http\Controllers\SiteController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/clear', function () {
     \Illuminate\Support\Facades\Artisan::call('optimize:clear');
 });
+
+Route::view('/ref', 'ref-number');
+Route::post('/ref-count', [SiteController::class, 'getRefCount'])->name('ref.count');
 
 // User Support Ticket
 Route::controller('TicketController')->prefix('ticket')->name('ticket.')->group(function () {
@@ -23,7 +27,7 @@ Route::get('payment-method/data', 'Gateway\PaymentController@paymentMethodData')
 Route::controller('SiteController')->group(function () {
 
     //member search
-    Route::get('members', 'members')->name('member.list');
+    Route::get('members', 'members')->name('member.list')->middleware('auth');
 
     Route::get('/contact', 'contact')->name('contact');
     Route::post('/contact', 'contactSubmit');
@@ -34,7 +38,7 @@ Route::controller('SiteController')->group(function () {
     Route::get('/cookie/accept', 'cookieAccept')->name('cookie.accept');
 
     // Route::get('packages', 'index')->name('packages');
-    Route::get('packages', 'packages')->name('packages');
+    Route::get('packages', 'packages')->name('packages')->middleware('auth');
 
     Route::get('stories', 'index')->name('stories');
     // Route::get('stories', 'stories')->name('stories');
